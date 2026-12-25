@@ -1,0 +1,69 @@
+/* Reefside's website. Colours come from the game: water, sand, coral red, roof green. No outside fonts, scripts or counters. */
+@font-face { font-family: Fredoka; src: url(/assets/fonts/fredoka.woff) format("woff"); font-weight: 600; font-display: swap }
+:root { color-scheme: light; --sand: #ffe9c6; --paper: #fff8ea; --ink: #17355c; --deep: #0a2f5f; --coral: #cf3f4e; --green: #0b7c69 }
+* { box-sizing: border-box; min-width: 0 }
+html { -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--sand); color: var(--ink); font: 500 17px/1.55 ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x: clip }
+h1, h2, h3, .name, .soon, nav a { font-family: Fredoka, ui-rounded, system-ui, sans-serif; font-weight: 600 }
+h1 { font-size: clamp(38px, 5.6vw, 64px); line-height: 1.04; margin: 0 0 16px; text-wrap: balance }
+h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; margin: 0 0 14px; text-wrap: balance }
+h3 { font-size: 21px; line-height: 1.2; margin: 0 0 6px }
+p { margin: 0 0 14px }
+a { color: inherit; text-underline-offset: 3px }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 6px }
+.wide { width: min(1180px, 100% - 40px); margin-inline: auto }
+.skip { position: absolute; left: -999px } .skip:focus { left: 16px; top: 12px; z-index: 9; background: #fff; padding: 8px 14px; color: var(--ink) }
+
+/* top line */
+.top { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 16px; color: #fff }
+.name { font-size: 28px; text-decoration: none; line-height: 1 }
+.name i { font-style: normal; position: relative }
+.name i::before { content: ""; position: absolute; left: 50%; top: .1em; width: .25em; height: .25em; margin-left: -.125em; border: .05em solid #fff; border-radius: 50%; box-sizing: border-box }
+nav { display: flex; gap: 4px } nav a { padding: 11px 12px; text-decoration: none; font-size: 17px } nav a:hover, nav a[aria-current] { text-decoration: underline }
+
+/* the water */
+.water { position: relative; overflow: clip; color: #fff; background: linear-gradient(#2a93b8, #15699f 34%, #0d4a85 72%, #0b3f78) }
+.water::before { content: ""; position: absolute; inset: 0; background: linear-gradient(101deg, transparent 21%, #ffffff1f 24% 29%, transparent 33%, transparent 40%, #ffffff17 43% 45%, transparent 49%), linear-gradient(82deg, transparent 56%, #ffffff1a 60% 66%, transparent 70%); -webkit-mask: linear-gradient(#000, transparent 82%); mask: linear-gradient(#000, transparent 82%) }
+.hero { position: relative; z-index: 2; min-height: min(620px, 78vh); padding: clamp(28px, 6vw, 84px) 0 150px }
+.hero .words { width: min(480px, 44%) }
+.hero p { font-size: 19px }
+.soon { display: inline-block; margin-top: 8px; background: var(--coral); color: #fff; padding: 13px 24px; border-radius: 999px; font-size: 19px }
+.house { position: absolute; z-index: 1; right: max(-9vw, calc(50vw - 830px)); bottom: 26px; width: min(1010px, 72vw); height: auto }
+.dune { position: absolute; z-index: 2; left: 0; bottom: -1px; width: 100%; height: clamp(56px, 8vw, 104px); display: block }
+.bubble { position: absolute; border: 2.5px solid #ffffffc9; border-radius: 50%; background: radial-gradient(circle at 32% 30%, #fff 0 9%, #ffffff26 11%); animation: rise 9s ease-in-out infinite alternate }
+@keyframes rise { to { transform: translateY(-34px) } }
+@media (prefers-reduced-motion: reduce) { .bubble { animation: none } }
+
+/* what you do */
+.do { padding-block: clamp(28px, 5vw, 60px) clamp(44px, 6vw, 84px) }
+.do .lead { max-width: 640px; font-size: 19px; margin-bottom: 34px }
+.shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); margin: 0; padding: 0; list-style: none }
+.shots img { display: block; width: 100%; height: auto; border-radius: clamp(20px, 2.6vw, 34px); border: 5px solid #fff; box-shadow: 0 10px 0 #e9c48a; margin-bottom: 26px }
+.shots p { margin: 0 }
+
+/* the plain facts */
+.deep { background: var(--deep); color: #fff; padding-block: clamp(44px, 6vw, 76px) 30px }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 44px; margin-top: 26px }
+.facts p { color: #d6e8f6; margin: 0 }
+footer { background: var(--deep); color: #d6e8f6; font-size: 16px }
+footer .wide { border-top: 2px solid #ffffff24; padding-block: 20px 34px; display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center }
+footer a { display: inline-block; padding-block: 9px } footer span { margin-left: auto }
+
+/* reading pages */
+.head .in { position: relative; z-index: 3; padding: 12px 0 clamp(78px, 11vw, 132px) }
+.head h1 { font-size: clamp(36px, 5vw, 54px); margin-bottom: 8px } .head p { margin: 0; max-width: 620px; font-size: 19px }
+.read { max-width: 720px; padding-block: 18px 72px }
+.read h2 { font-size: 25px; margin: 34px 0 8px } .read h2:first-child { margin-top: 0 }
+.read ul { margin: 0 0 14px; padding-left: 22px } .read li { margin-bottom: 7px }
+.mail { background: var(--paper); border-radius: 26px; padding: 26px 28px; margin-bottom: 40px }
+.mail a { font: 600 clamp(21px, 5.4vw, 30px)/1.2 Fredoka, ui-rounded, system-ui, sans-serif; color: var(--coral); overflow-wrap: anywhere; display: inline-block; padding-block: 6px }
+.mail p:last-child { margin: 8px 0 0 }
+
+@media (max-width: 820px) {
+  .bubble { display: none }
+  .hero { min-height: 0; padding: 22px 0 min(82vw, 560px) } .hero .words { width: auto; max-width: 520px }
+  .house { width: min(150vw, 1000px); right: 50%; transform: translateX(50%); bottom: 18px }
+  .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 34px } .facts { grid-template-columns: minmax(0, 1fr) }
+  footer span { margin-left: 0; width: 100% }
+}
+@media (max-width: 420px) { .name { font-size: 25px } nav a { padding-inline: 8px; font-size: 16px } .shots h3 { font-size: 19px } .shots p { font-size: 16px; line-height: 1.45 } }
